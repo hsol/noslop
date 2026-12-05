@@ -23,8 +23,9 @@ description: 이미 쓰인 한국어 글의 AI 슬롭을 제대로 걷어내는 
 이 문서의 `python3 -m noslop` 명령은 다음 순서로 실행 위치를 정한다.
 
 1. 현재 셸에서 `python3 -m noslop --help` 가 돌면 그대로 쓴다.
-2. 로컬 Cowork 는 Desktop Commander 로 호스트에서 실행한다.
-3. 클라우드 Cowork 는 샌드박스에 깔아서 쓴다. 산출물이 샌드박스에 있어 호스트 린터가 읽지 못한다.
+2. Claude Code 플러그인으로 깔았으면 다음 경로가 실제 디렉터리로 바뀌어 보인다: `${CLAUDE_PLUGIN_ROOT}`. 그때는 명령 앞에 `PYTHONPATH="${CLAUDE_PLUGIN_ROOT}:${CLAUDE_PLUGIN_DATA}/py"` 를 붙인다. pyyaml 은 세션 시작 훅이 `${CLAUDE_PLUGIN_DATA}/py` 에 깔아 둔다.
+3. 로컬 Cowork 는 Desktop Commander 로 호스트에서 실행한다.
+4. 클라우드 Cowork 는 샌드박스에 깔아서 쓴다. 산출물이 샌드박스에 있어 호스트 린터가 읽지 못한다.
 
 ```
 [ -d ~/.noslop-src ] || git clone --depth 1 https://github.com/hsol/noslop ~/.noslop-src
