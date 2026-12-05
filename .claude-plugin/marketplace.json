@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "noslop",
+  "description": "한국어 AI 슬롭을 예방, 격리, 게이트로 막는 noslop 파이프라인 마켓플레이스",
+  "owner": {
+    "name": "hsol",
+    "url": "https://github.com/hsol"
+  },
+  "plugins": [
+    {
+      "name": "noslop",
+      "source": "./",
+      "description": "세션 규칙 주입, 저장 시점 린트 게이트, noslop-write/review/fix 스킬, noslop 출력 스타일",
+      "category": "writing",
+      "tags": ["korean", "writing", "lint", "ai-slop"]
+    }
+  ]
+}

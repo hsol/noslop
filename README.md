@@ -77,11 +77,30 @@ score=6 threshold=40 ok
 
 ## 설치
 
+### Claude Code 플러그인 (권장)
+
+Claude Code 에서 두 줄이면 깔린다. 저장소 루트의 `.claude-plugin/marketplace.json` 이 이 저장소를 마켓으로 등록한다.
+
 ```
-git clone https://github.com/<owner>/noslop ~/.noslop-src && ~/.noslop-src/install.sh
+/plugin marketplace add hsol/noslop
+/plugin install noslop@noslop
 ```
 
-Claude Code 는 `claude/settings.snippet.json` 의 훅을 settings.json 에 합치고 `/output-style noslop` 을 켠다. Cowork 는 `cowork/README.md` 를 본다.
+셸에서는 `claude plugin marketplace add hsol/noslop` 다음에 `claude plugin install noslop@noslop` 을 친다.
+
+플러그인 하나에 세션 시작 규칙 주입, 저장 시점 lint 훅, 스킬 세 개(`noslop-write`, `noslop-review`, `noslop-fix`), 출력 스타일 `noslop` 이 들어 있다. settings.json 을 손으로 고칠 필요가 없다. 출력 스타일은 `/output-style` 에서 고른다.
+
+필요한 것은 `python3` 하나다. pyyaml 이 없으면 첫 세션 시작 때 훅이 플러그인 데이터 폴더(`~/.claude/plugins/data/` 아래)에 깐다. 설치가 안 되면 게이트만 꺼지고 세션은 그대로 돈다. 개인 규칙은 아래 개인 규칙 절처럼 `~/.noslop/profile.yaml` 에 둔다.
+
+새 커밋이 올라오면 `/plugin marketplace update noslop` 으로 받는다.
+
+### 수동 설치
+
+```
+git clone https://github.com/hsol/noslop ~/.noslop-src && ~/.noslop-src/install.sh
+```
+
+Claude Code 는 `claude/settings.snippet.json` 의 훅을 settings.json 에 합치고 `/output-style noslop` 을 켠다. 플러그인과 같이 쓰면 훅이 두 번 돈다. 둘 중 하나만 쓴다. Cowork 는 `cowork/README.md` 를 본다.
 
 ## 명령
 

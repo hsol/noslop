@@ -1,0 +1,26 @@
+{
+  "name": "noslop",
+  "displayName": "noslop",
+  "description": "한국어 AI 슬롭을 막는 파이프라인. 세션 시작 규칙 주입, 저장할 때 도는 결정적 린터 게이트, noslop-write/review/fix 스킬, noslop 출력 스타일을 묶었다.",
+  "author": {
+    "name": "hsol",
+    "url": "https://github.com/hsol"
+  },
+  "homepage": "https://github.com/hsol/noslop",
+  "repository": "https://github.com/hsol/noslop",
+  "license": "MIT",
+  "keywords": [
+    "korean",
+    "writing",
+    "lint",
+    "ai-slop",
+    "humanize"
+  ],
+  "outputStyles": "./claude/output-styles/",
+  "network": {
+    "hosts": [
+      "pypi.org",
+      "files.pythonhosted.org"
+    ]
+  }
+}
